@@ -566,9 +566,6 @@ if (Math.abs(sumaPesos - 1) > 1e-9) {
   );
 }
 
-const CENTRO_LOGISTICO = 0.4;
-const PENDIENTE_LOGISTICA = 6;
-
 // ============================================================
 // 7. CÁLCULO DEL RIESGO
 // ============================================================
@@ -620,8 +617,10 @@ function posible_riesgo_estudiante(
 
   const indice = limitar(sumaPonderada / pesoDisponible);
 
-  const z = (indice - CENTRO_LOGISTICO) * PENDIENTE_LOGISTICA;
-  const probabilidad = 1 / (1 + Math.exp(-z));
+  // El índice ponderado ya está normalizado en [0, 1]; se conserva
+  // directamente como indicador proporcional (0 % a 100 %) sin
+  // transformación sigmoide adicional.
+  const probabilidad = indice;
 
   if (variablesDisponibles < variables.length) {
     console.warn(
